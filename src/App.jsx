@@ -534,7 +534,7 @@ function App() {
               <div className="text-xs text-white/60 uppercase font-mono mb-1">Nomor Rekening</div>
               <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5">
                 <span className="font-mono text-lg font-bold text-[#10d9a0] tracking-wider">
-                  0324 0152 3135 08
+                  0324 0105 2313 508
                 </span>
                 <button
                   onClick={handleCopyRekening}
