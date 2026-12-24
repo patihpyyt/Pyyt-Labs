@@ -42,10 +42,16 @@ function App() {
             src={DataImage.gwImage}
             alt=""
             aria-hidden="true"
-            className="absolute right-0 top-0 h-full w-full md:w-[58%] object-cover object-[75%_15%] md:object-[80%_12%] opacity-25 md:opacity-30 grayscale-[35%] contrast-110"
+            className="absolute right-0 md:right-[4%] lg:right-[8%] -bottom-[16%] md:-bottom-[22%] h-[118%] md:h-[128%] w-auto object-contain opacity-25 md:opacity-35 grayscale-[30%] contrast-110"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent 0%, black 25%, black 80%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, black 25%, black 80%, transparent 100%)",
+            }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/85 to-[#09090b]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-[#09090b]/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-[#09090b]/60" />
           <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#5865F2]/[0.1] blur-3xl" />
         </div>
 
@@ -162,13 +168,14 @@ function App() {
           </div>
         </section>
 
-        {/* TENTANG & TECH STACK */}
+        {/* TENTANG */}
         <section id="tentang" className="py-20 border-t border-white/[0.07] scroll-mt-16">
-          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-start">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 mb-8">
+            Tentang
+          </h2>
+
+          <div className="grid md:grid-cols-[1.2fr_1fr] gap-10 md:gap-14 items-start">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 mb-5">
-                Tentang
-              </h2>
               <p className="text-sm sm:text-[15px] text-zinc-400 leading-7">
                 Saya <span className="text-zinc-200 font-medium">Muhammad Iqbal Patih</span>,
                 full-stack web developer yang fokus membangun aplikasi dan situs web. Saya percaya
@@ -180,25 +187,28 @@ function App() {
                 custom dengan kode yang bersih, cepat diakses dari perangkat mobile, dan mudah
                 dipahami oleh klien.
               </p>
-
-              <div className="mt-8 divide-y divide-white/[0.07] border-y border-white/[0.07]">
-                <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
-                  <span className="text-zinc-500">Fokus Utama</span>
-                  <span className="text-zinc-200">Frontend, Backend, MySQL &amp; UI Design</span>
-                </div>
-                <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
-                  <span className="text-zinc-500">Pendekatan</span>
-                  <span className="text-zinc-200">User-first, cepat, responsif, tanpa ribet</span>
-                </div>
-                <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
-                  <span className="text-zinc-500">Domisili</span>
-                  <span className="text-zinc-200">Indonesia (Remote)</span>
-                </div>
-              </div>
             </div>
 
-            <TechStack tools={listTools} />
+            <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span className="text-zinc-500">Fokus Utama</span>
+                <span className="text-zinc-200">Frontend, Backend, MySQL &amp; UI Design</span>
+              </div>
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span className="text-zinc-500">Pendekatan</span>
+                <span className="text-zinc-200">User-first, cepat, responsif, tanpa ribet</span>
+              </div>
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span className="text-zinc-500">Domisili</span>
+                <span className="text-zinc-200">Indonesia (Remote)</span>
+              </div>
+            </div>
           </div>
+        </section>
+
+        {/* TECH STACK */}
+        <section id="tools" className="py-20 border-t border-white/[0.07] scroll-mt-16">
+          <TechStack tools={listTools} />
         </section>
 
         {/* ARTIKEL */}

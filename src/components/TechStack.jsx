@@ -26,9 +26,11 @@ function TechStack({ tools }) {
   );
 
   return (
-    <div id="tools" className="scroll-mt-24 min-w-0">
-      <div className="flex items-center justify-between gap-4 mb-5">
-        <h3 className="text-xl font-semibold text-zinc-100">Tech Stack</h3>
+    <div className="min-w-0">
+      <div className="flex items-center justify-between gap-4 mb-8">
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50">
+          Tech Stack
+        </h2>
 
         {hoveredTool && (
           <div
