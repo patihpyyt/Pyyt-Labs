@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const navItems = [
   { label: "Proyek", href: "#proyek" },
@@ -7,22 +7,12 @@ const navItems = [
 ];
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
-        scrolled
-          ? "bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.07]"
-          : "bg-[#09090b]/60 backdrop-blur-sm border-b border-transparent"
-      }`}
+      style={{ position: "fixed", top: 0, left: 0, right: 0 }}
+      className="z-50 w-full bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.07]"
     >
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Brand */}

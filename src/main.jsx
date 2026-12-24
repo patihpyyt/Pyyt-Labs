@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <div className="min-h-screen flex flex-col bg-[#09090b] text-zinc-100">
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         <App />
       </main>
       <Footer />
