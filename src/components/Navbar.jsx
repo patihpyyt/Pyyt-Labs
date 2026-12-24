@@ -3,6 +3,7 @@ import { useState } from "react";
 const navItems = [
   { label: "Tentang", href: "#tentang" },
   { label: "Proyek", href: "#proyek" },
+  { label: "Stack", href: "#tools" },
   { label: "Artikel", href: "#artikel" },
 ];
 

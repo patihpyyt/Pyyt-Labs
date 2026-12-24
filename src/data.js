@@ -23,6 +23,9 @@ import Tools12 from "/assets/tools/py.png";
 import Tools13 from "/assets/tools/php.png";
 import Tools14 from "/assets/tools/lar.png";
 import Tools15 from "/assets/tools/mysql.png";
+import Tools16 from "/assets/tools/dart.svg";
+import Tools17 from "/assets/tools/flutter.svg";
+import Tools18 from "/assets/tools/csharp.svg";
 
 export const listTools = [
   { id: 1, gambar: Tools2, nama: "React", ket: "Frontend" },
@@ -35,6 +38,9 @@ export const listTools = [
   { id: 8, gambar: Tools14, nama: "Laravel", ket: "Framework" },
   { id: 9, gambar: Tools15, nama: "MySQL", ket: "Database" },
   { id: 10, gambar: Tools12, nama: "Python", ket: "Language" },
+  { id: 16, gambar: Tools16, nama: "Dart", ket: "Language" },
+  { id: 17, gambar: Tools17, nama: "Flutter", ket: "Mobile Framework" },
+  { id: 18, gambar: Tools18, nama: "C#", ket: "Language" },
   { id: 11, gambar: Tools11, nama: "Figma", ket: "UI Design" },
   { id: 12, gambar: Tools9, nama: "Illustrator", ket: "Design" },
   { id: 13, gambar: Tools10, nama: "Canva", ket: "Design" },

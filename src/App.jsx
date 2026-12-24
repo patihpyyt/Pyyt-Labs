@@ -102,7 +102,7 @@ function App() {
           <div className="grid md:grid-cols-[1.25fr_1fr] gap-10 md:gap-14 items-start">
             <div>
               <p className="text-lg sm:text-xl font-medium text-zinc-100 leading-snug">
-                Kode terbaik adalah yang dampaknya terasa langsung di sekitar kita.
+                Kode terbaik adalah yang dampak yang terasa langsung di sekitar kita.
               </p>
               <p className="text-sm sm:text-[15px] text-zinc-400 leading-relaxed mt-3.5">
                 Saya <span className="text-zinc-200 font-medium">Muhammad Iqbal Patih</span>.
@@ -132,11 +132,6 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
-
-        {/* TECH STACK */}
-        <section id="tools" className="py-20 border-t border-white/[0.07] scroll-mt-16">
-          <TechStack tools={listTools} />
         </section>
 
         {/* PROYEK */}
@@ -212,6 +207,11 @@ function App() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* TECH STACK */}
+        <section id="tools" className="py-20 border-t border-white/[0.07] scroll-mt-16">
+          <TechStack tools={listTools} />
         </section>
 
         {/* ARTIKEL */}
