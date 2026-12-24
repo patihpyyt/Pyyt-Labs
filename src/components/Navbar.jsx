@@ -1,138 +1,107 @@
 import { useState, useEffect } from "react";
 
-const Navbar = () => {
+const navItems = [
+  { label: "Proyek", href: "#proyek" },
+  { label: "Tentang", href: "#tentang" },
+  { label: "Artikel", href: "#artikel" },
+];
 
-  const [active, setActive] = useState(false);
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setActive(true);
-      } else {
-        setActive(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () =>
-      window.removeEventListener("scroll", handleScroll);
-
+    const handleScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6 md:px-10 pointer-events-none">
-
-      <nav
-        className={`w-full max-w-[1160px] pointer-events-auto transition-all duration-300 rounded-[16px] border ${
-          active
-            ? "bg-[#0a0a10]/85 border-white/10 shadow-[0_10px_40px_rgba(0,0,0,.35)]"
-            : "bg-[#0a0a10]/60 border-white/5"
-        } backdrop-blur-xl`}
-      >
-
-        {/* TOP */}
-        <div className="flex items-center justify-between px-6 md:px-10 py-4">
-
-          {/* LOGO */}
-          <a
-            href="#beranda"
-            className="font-['Syne',sans-serif] font-bold text-[1.15rem] text-[#eeeef5] tracking-[-0.5px]"
-          >
-            Pyyt
-            <em className="not-italic text-[#10d9a0]">
-              .
-            </em>
-            DEV
-          </a>
-
-          {/* DESKTOP MENU */}
-          <ul className="hidden md:flex items-center gap-9 list-none">
-
-            {["beranda", "tentang", "tools", "proyek", "kontak"].map((menu) => (
-
-              <li key={menu}>
-
-                <a
-                  href={`#${menu}`}
-                  className="font-sans font-semibold text-[0.88rem] text-[#eeeef5]/70 hover:text-[#eeeef5] capitalize tracking-normal transition-colors duration-300 relative block py-1 group"
-                >
-
-                  {menu}
-
-                  <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#10d9a0] transition-all duration-300 group-hover:w-full"></span>
-
-                </a>
-
-              </li>
-
-            ))}
-
-          </ul>
-
-          {/* HAMBURGER */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-[5px]"
-          >
-
-            <span
-              className={`w-7 h-[2px] bg-white transition duration-300 ${
-                menuOpen ? "rotate-45 translate-y-[7px]" : ""
-              }`}
-            ></span>
-
-            <span
-              className={`w-7 h-[2px] bg-white transition duration-300 ${
-                menuOpen ? "opacity-0" : ""
-              }`}
-            ></span>
-
-            <span
-              className={`w-7 h-[2px] bg-white transition duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
-              }`}
-            ></span>
-
-          </button>
-
-        </div>
-
-        {/* MOBILE MENU */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            menuOpen
-              ? "max-h-[400px] border-t border-white/5"
-              : "max-h-0"
-          }`}
+    <header
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+        scrolled
+          ? "bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.07]"
+          : "bg-[#09090b]/60 backdrop-blur-sm border-b border-transparent"
+      }`}
+    >
+      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+        {/* Brand */}
+        <a
+          href="#beranda"
+          className="text-[15px] font-semibold tracking-tight text-zinc-100 hover:text-white transition-colors"
         >
+          pyyt<span className="text-[#7b86ff]">.</span>dev
+        </a>
 
-          <div className="px-6 py-6 flex flex-col gap-5 bg-[#0f0f16]">
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-8" aria-label="Navigasi utama">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm text-zinc-400 hover:text-[#808bf8] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-            {["beranda", "tentang", "tools", "proyek", "kontak"].map((menu) => (
-
-              <a
-                key={menu}
-                href={`#${menu}`}
-                onClick={() => setMenuOpen(false)}
-                className="text-[#eeeef5]/70 hover:text-[#10d9a0] capitalize font-medium transition duration-300"
-              >
-                {menu}
-              </a>
-
-            ))}
-
-          </div>
-
+        {/* Desktop CTA */}
+        <div className="hidden md:flex items-center">
+          <a
+            href="#kontak"
+            className="text-sm font-medium px-4 py-2 rounded-lg bg-[#5865F2] text-white hover:bg-[#4752C4] transition-colors"
+          >
+            Kontak
+          </a>
         </div>
 
-      </nav>
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={menuOpen}
+          className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-lg border border-white/10 text-zinc-300 hover:text-white"
+        >
+          <span
+            className={`w-4 h-[1.5px] bg-current transition-transform duration-200 ${
+              menuOpen ? "rotate-45 translate-y-[3.5px]" : ""
+            }`}
+          />
+          <span
+            className={`w-4 h-[1.5px] bg-current transition-transform duration-200 ${
+              menuOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
+            }`}
+          />
+        </button>
+      </div>
 
-    </div>
-
+      {/* Mobile Dropdown */}
+      {menuOpen && (
+        <div className="md:hidden border-t border-white/[0.07] bg-[#09090b]">
+          <div className="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-4">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-sm text-zinc-400 hover:text-[#808bf8] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#kontak"
+              onClick={() => setMenuOpen(false)}
+              className="mt-1 inline-flex justify-center text-sm font-medium px-4 py-2.5 rounded-lg bg-[#5865F2] text-white hover:bg-[#4752C4] transition-colors"
+            >
+              Kontak
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 
