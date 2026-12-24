@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 const navItems = [
-  { label: "Proyek", href: "#proyek" },
   { label: "Tentang", href: "#tentang" },
+  { label: "Proyek", href: "#proyek" },
   { label: "Artikel", href: "#artikel" },
 ];
 
@@ -12,15 +12,16 @@ const Navbar = () => {
   return (
     <header
       style={{ position: "fixed", top: 0, left: 0, right: 0 }}
-      className="z-50 w-full bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.07]"
+      className="z-50 w-full bg-[#09090b]/80 backdrop-blur-md"
     >
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Brand */}
         <a
           href="#beranda"
-          className="text-[15px] font-semibold tracking-tight text-zinc-100 hover:text-white transition-colors"
+          style={{ fontFamily: "var(--font-brand)" }}
+          className="text-[1.15rem] font-bold tracking-tight text-zinc-50 hover:text-white transition-colors"
         >
-          pyyt<span className="text-[#7b86ff]">.</span>dev
+          Pyyt<span className="text-[#7b86ff]">.</span>dev
         </a>
 
         {/* Desktop Nav */}

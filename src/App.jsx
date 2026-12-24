@@ -93,8 +93,54 @@ function App() {
       </section>
 
       <div className="max-w-5xl mx-auto px-6">
+        {/* TENTANG */}
+        <section id="tentang" className="py-20 scroll-mt-16">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 mb-8">
+            Tentang
+          </h2>
+
+          <div className="grid md:grid-cols-[1.25fr_1fr] gap-10 md:gap-14 items-start">
+            <div>
+              <p className="text-lg sm:text-xl font-medium text-zinc-100 leading-snug">
+                Kode terbaik adalah yang dampaknya terasa langsung di sekitar kita.
+              </p>
+              <p className="text-sm sm:text-[15px] text-zinc-400 leading-relaxed mt-3.5">
+                Saya <span className="text-zinc-200 font-medium">Muhammad Iqbal Patih</span>.
+                Saya membangun website dan sistem digital agar proses yang awalnya lambat
+                dan rumit bisa berjalan lebih rapi, transparan, dan mudah diakses siapa saja.
+              </p>
+              <p className="text-sm sm:text-[15px] text-zinc-400 leading-relaxed mt-3">
+                Bagi saya, tampilan yang tenang dan struktur backend yang solid sama
+                pentingnya. Keduanya harus berjalan beriringan supaya setiap aplikasi yang
+                dibuat bukan cuma enak dilihat, tapi juga benar-benar bisa diandalkan dalam
+                jangka panjang.
+              </p>
+            </div>
+
+            <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span className="text-zinc-500">Misi</span>
+                <span className="text-zinc-200">Solusi digital untuk masalah nyata</span>
+              </div>
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span className="text-zinc-500">Bidang</span>
+                <span className="text-zinc-200">Sistem Informasi, Layanan Publik &amp; Web App</span>
+              </div>
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <span className="text-zinc-500">Domisili</span>
+                <span className="text-zinc-200">Indonesia (Remote)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* TECH STACK */}
+        <section id="tools" className="py-20 border-t border-white/[0.07] scroll-mt-16">
+          <TechStack tools={listTools} />
+        </section>
+
         {/* PROYEK */}
-        <section id="proyek" className="py-20 scroll-mt-16">
+        <section id="proyek" className="py-20 border-t border-white/[0.07] scroll-mt-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50">
               Proyek
@@ -166,49 +212,6 @@ function App() {
               </div>
             ))}
           </div>
-        </section>
-
-        {/* TENTANG */}
-        <section id="tentang" className="py-20 border-t border-white/[0.07] scroll-mt-16">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 mb-8">
-            Tentang
-          </h2>
-
-          <div className="grid md:grid-cols-[1.2fr_1fr] gap-10 md:gap-14 items-start">
-            <div>
-              <p className="text-sm sm:text-[15px] text-zinc-400 leading-7">
-                Saya <span className="text-zinc-200 font-medium">Muhammad Iqbal Patih</span>,
-                full-stack web developer yang fokus membangun aplikasi dan situs web. Saya percaya
-                antarmuka yang bersih dan struktur backend/database yang terorganisir harus selalu
-                berjalan beriringan.
-              </p>
-              <p className="text-sm sm:text-[15px] text-zinc-400 leading-7 mt-4">
-                Terbiasa mengerjakan sistem informasi, landing page bisnis, hingga aplikasi web
-                custom dengan kode yang bersih, cepat diakses dari perangkat mobile, dan mudah
-                dipahami oleh klien.
-              </p>
-            </div>
-
-            <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
-              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
-                <span className="text-zinc-500">Fokus Utama</span>
-                <span className="text-zinc-200">Frontend, Backend, MySQL &amp; UI Design</span>
-              </div>
-              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
-                <span className="text-zinc-500">Pendekatan</span>
-                <span className="text-zinc-200">User-first, cepat, responsif, tanpa ribet</span>
-              </div>
-              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
-                <span className="text-zinc-500">Domisili</span>
-                <span className="text-zinc-200">Indonesia (Remote)</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* TECH STACK */}
-        <section id="tools" className="py-20 border-t border-white/[0.07] scroll-mt-16">
-          <TechStack tools={listTools} />
         </section>
 
         {/* ARTIKEL */}
