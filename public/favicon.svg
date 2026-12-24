@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="blurple" x1="12" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#808bf8" />
+      <stop offset="100%" stop-color="#5865F2" />
+    </linearGradient>
+  </defs>
+  <!-- Squircle container -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d0d12" stroke="#5865F2" stroke-opacity="0.45" stroke-width="2.5" />
+  <!-- Geometric P stem -->
+  <path d="M18 16H35C43.2843 16 49 21.3726 49 29C49 36.6274 43.2843 42 35 42H26V50H18V16Z" fill="#FAFAFA" />
+  <!-- Inner cutout -->
+  <path d="M26 23.5V34.5H34.5C38.4 34.5 41 32.3 41 29C41 25.7 38.4 23.5 34.5 23.5H26Z" fill="#0d0d12" />
+  <!-- Signature Discord Blurple accent block -->
+  <rect x="38" y="42" width="10" height="10" rx="3" fill="url(#blurple)" />
+</svg>
