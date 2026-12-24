@@ -26,6 +26,10 @@ import Tools15 from "/assets/tools/mysql.png";
 import Tools16 from "/assets/tools/dart.svg";
 import Tools17 from "/assets/tools/flutter.svg";
 import Tools18 from "/assets/tools/csharp.svg";
+import Tools19 from "/assets/tools/supabase.svg";
+import Tools20 from "/assets/tools/firebase.svg";
+import Tools21 from "/assets/tools/unity.svg";
+import Tools22 from "/assets/tools/blender.svg";
 
 export const listTools = [
   { id: 1, gambar: Tools2, nama: "React", ket: "Frontend" },
@@ -37,10 +41,14 @@ export const listTools = [
   { id: 7, gambar: Tools13, nama: "PHP", ket: "Backend" },
   { id: 8, gambar: Tools14, nama: "Laravel", ket: "Framework" },
   { id: 9, gambar: Tools15, nama: "MySQL", ket: "Database" },
+  { id: 19, gambar: Tools19, nama: "Supabase", ket: "Backend & DB" },
+  { id: 20, gambar: Tools20, nama: "Firebase", ket: "Cloud & Auth" },
   { id: 10, gambar: Tools12, nama: "Python", ket: "Language" },
   { id: 16, gambar: Tools16, nama: "Dart", ket: "Language" },
   { id: 17, gambar: Tools17, nama: "Flutter", ket: "Mobile Framework" },
   { id: 18, gambar: Tools18, nama: "C#", ket: "Language" },
+  { id: 21, gambar: Tools21, nama: "Unity", ket: "Game Engine" },
+  { id: 22, gambar: Tools22, nama: "Blender", ket: "3D Modeling" },
   { id: 11, gambar: Tools11, nama: "Figma", ket: "UI Design" },
   { id: 12, gambar: Tools9, nama: "Illustrator", ket: "Design" },
   { id: 13, gambar: Tools10, nama: "Canva", ket: "Design" },
